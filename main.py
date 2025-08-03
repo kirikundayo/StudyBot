@@ -9,8 +9,11 @@ import shutil # ファイル操作（コピー）のために追加
 load_dotenv()
 
 # --- データファイル設定 ---
-TEMPLATE_FILE = 'data.template.json' # テンプレートファイル名
-DATA_FILE = 'data.json'      # 実際に使うデータファイル名
+# このスクリプト(main.py)が存在するディレクトリの絶対パスを取得
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+TEMPLATE_FILE = os.path.join(BASE_DIR, 'data.template.json') # テンプレートへの絶対パス
+DATA_FILE = os.path.join(BASE_DIR, 'data.json')      # データファイルへの絶対パス
 
 # data.jsonがなければテンプレートからコピーする
 if not os.path.exists(DATA_FILE):
